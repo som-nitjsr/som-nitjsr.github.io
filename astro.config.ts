@@ -24,6 +24,7 @@ import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
+  trailingSlash: 'never',
   integrations: [
     mdx(),
     sitemap({
