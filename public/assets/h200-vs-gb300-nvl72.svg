@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" role="img" aria-labelledby="title desc">
+  <title id="title">Node-level NVSwitch vs Rack-scale NVLink Switch</title>
+  <desc id="desc">Comparison of 8-GPU HGX H100 and H200 node-level NVSwitch architecture against the GB300 NVL72 rack-scale architecture where 9 NVLink switch trays interconnect 18 compute trays across a passive copper backplane.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ececec"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a3a3a3"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="760" fill="#141414"/>
+
+  <!-- Header -->
+  <text x="560" y="38" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="22" font-weight="600">Moving the Switch from the Node to the Rack</text>
+  <text x="560" y="62" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="13">HGX H100 / H200 (8-GPU node domain) vs. GB300 NVL72 (72-GPU rack domain)</text>
+
+  <!-- LEFT PANEL: Node-level NVSwitch -->
+  <rect x="36" y="88" width="470" height="636" rx="8" fill="#1b1b1b" stroke="#d0d0d0" stroke-width="1.25"/>
+  <text x="271" y="118" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">2024–2025: Node-Level Switch</text>
+  <text x="271" y="135" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="12">HGX H100 / HGX H200 (8-GPU Server)</text>
+
+  <!-- Server Box 1 -->
+  <rect x="68" y="150" width="406" height="236" rx="6" fill="#141414" stroke="#ececec" stroke-width="1.5"/>
+  <text x="271" y="170" text-anchor="middle" fill="#d4d4d4" font-family="Segoe UI, system-ui, sans-serif" font-size="11" letter-spacing="0.4">SERVER CHASSIS (AIR-COOLED · ~10–12 kW)</text>
+
+  <!-- GPU Row 1 -->
+  <rect x="92" y="182" width="82" height="42" rx="4" fill="#1f1f1f" stroke="#ececec" stroke-width="1.2"/>
+  <text x="133" y="207" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12">GPU 0</text>
+  <rect x="184" y="182" width="82" height="42" rx="4" fill="#1f1f1f" stroke="#ececec" stroke-width="1.2"/>
+  <text x="225" y="207" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12">GPU 1</text>
+  <rect x="276" y="182" width="82" height="42" rx="4" fill="#1f1f1f" stroke="#ececec" stroke-width="1.2"/>
+  <text x="317" y="207" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12">GPU 2</text>
+  <rect x="368" y="182" width="82" height="42" rx="4" fill="#1f1f1f" stroke="#ececec" stroke-width="1.2"/>
+  <text x="409" y="207" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12">GPU 3</text>
+
+  <!-- Top links to NVSwitch -->
+  <line x1="133" y1="224" x2="133" y2="246" stroke="#ececec" stroke-width="1.4"/>
+  <line x1="225" y1="224" x2="225" y2="246" stroke="#ececec" stroke-width="1.4"/>
+  <line x1="317" y1="224" x2="317" y2="246" stroke="#ececec" stroke-width="1.4"/>
+  <line x1="409" y1="224" x2="409" y2="246" stroke="#ececec" stroke-width="1.4"/>
+
+  <!-- Baseboard NVSwitch bar -->
+  <rect x="92" y="246" width="358" height="40" rx="4" fill="#262626" stroke="#f5f5f5" stroke-width="1.4"/>
+  <text x="271" y="264" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">4 × 3rd-Gen NVSwitch on Baseboard</text>
+  <text x="271" y="279" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5">4th-Gen NVLink · 900 GB/s bidir per GPU</text>
+
+  <!-- Bottom links from NVSwitch -->
+  <line x1="133" y1="286" x2="133" y2="308" stroke="#ececec" stroke-width="1.4"/>
+  <line x1="225" y1="286" x2="225" y2="308" stroke="#ececec" stroke-width="1.4"/>
+  <line x1="317" y1="286" x2="317" y2="308" stroke="#ececec" stroke-width="1.4"/>
+  <line x1="409" y1="286" x2="409" y2="308" stroke="#ececec" stroke-width="1.4"/>
+
+  <!-- GPU Row 2 -->
+  <rect x="92" y="308" width="82" height="42" rx="4" fill="#1f1f1f" stroke="#ececec" stroke-width="1.2"/>
+  <text x="133" y="333" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12">GPU 4</text>
+  <rect x="184" y="308" width="82" height="42" rx="4" fill="#1f1f1f" stroke="#ececec" stroke-width="1.2"/>
+  <text x="225" y="333" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12">GPU 5</text>
+  <rect x="276" y="308" width="82" height="42" rx="4" fill="#1f1f1f" stroke="#ececec" stroke-width="1.2"/>
+  <text x="317" y="333" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12">GPU 6</text>
+  <rect x="368" y="308" width="82" height="42" rx="4" fill="#1f1f1f" stroke="#ececec" stroke-width="1.2"/>
+  <text x="409" y="333" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12">GPU 7</text>
+
+  <text x="271" y="373" text-anchor="middle" fill="#d4d4d4" font-family="Segoe UI, system-ui, sans-serif" font-size="12">H100: 640 GB HBM3  ·  H200: 1.13 TB HBM3e</text>
+
+  <!-- Arrow to Scale-out -->
+  <line x1="271" y1="386" x2="271" y2="430" stroke="#ececec" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="283" y="413" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Leave NVLink domain</text>
+
+  <!-- Scale-out Network Box -->
+  <rect x="92" y="432" width="358" height="68" rx="6" fill="#141414" stroke="#a3a3a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="271" y="460" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">400 Gb/s InfiniBand / RoCE</text>
+  <text x="271" y="481" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">50 GB/s per GPU unidir · bandwidth cliff past 8 GPUs</text>
+
+  <!-- Arrow to Next Server -->
+  <line x1="271" y1="500" x2="271" y2="544" stroke="#a3a3a3" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+
+  <!-- Server Box 2 -->
+  <rect x="68" y="546" width="406" height="76" rx="6" fill="#141414" stroke="#8a8a8a" stroke-width="1.25"/>
+  <text x="271" y="578" text-anchor="middle" fill="#d4d4d4" font-family="Segoe UI, system-ui, sans-serif" font-size="14">Next 8-GPU HGX Server</text>
+  <text x="271" y="600" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">Own NVSwitch · separate NVLink domain</text>
+
+  <!-- Left Summary Strip -->
+  <rect x="68" y="644" width="406" height="58" rx="6" fill="#141414" stroke="#525252" stroke-width="1.2"/>
+  <text x="271" y="669" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">Scale-up domain: 8 GPUs · 900 GB/s bidir/GPU</text>
+  <text x="271" y="688" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">Switch boundary: Inside each server node</text>
+
+  <!-- Center Evolution Arrow -->
+  <line x1="510" y1="406" x2="554" y2="406" stroke="#ececec" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="533" y="388" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="10">rack</text>
+  <text x="533" y="426" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="10">scale</text>
+
+  <!-- RIGHT PANEL: Rack-level NVLink Switch -->
+  <rect x="560" y="88" width="524" height="636" rx="8" fill="#1b1b1b" stroke="#d0d0d0" stroke-width="1.25"/>
+  <text x="822" y="118" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">2026: Rack-Level Switch</text>
+  <text x="822" y="135" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="12">NVIDIA GB300 NVL72 (Blackwell Ultra)</text>
+
+  <!-- Rack Enclosure -->
+  <rect x="592" y="150" width="460" height="350" rx="6" fill="#141414" stroke="#ececec" stroke-width="1.6"/>
+  <text x="822" y="172" text-anchor="middle" fill="#d4d4d4" font-family="Segoe UI, system-ui, sans-serif" font-size="11" letter-spacing="0.4">SINGLE LIQUID-COOLED RACK (DLC · ~132–142 kW)</text>
+
+  <!-- 18 Compute Trays Column -->
+  <rect x="616" y="188" width="196" height="228" rx="5" fill="#1b1b1b" stroke="#ececec" stroke-width="1.3"/>
+  <text x="714" y="210" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">18 Compute Trays</text>
+  <text x="714" y="226" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5">2× Grace + 4× B300 per 1U tray</text>
+
+  <rect x="630" y="238" width="168" height="20" rx="3" fill="#262626" stroke="#b5b5b5" stroke-width="1"/>
+  <text x="714" y="252" text-anchor="middle" fill="#e5e5e5" font-family="Segoe UI, system-ui, sans-serif" font-size="10">Tray 1 · 2 Grace + 4 B300</text>
+  <rect x="630" y="264" width="168" height="20" rx="3" fill="#262626" stroke="#b5b5b5" stroke-width="1"/>
+  <text x="714" y="278" text-anchor="middle" fill="#e5e5e5" font-family="Segoe UI, system-ui, sans-serif" font-size="10">Tray 2 · 2 Grace + 4 B300</text>
+  <rect x="630" y="290" width="168" height="20" rx="3" fill="#262626" stroke="#b5b5b5" stroke-width="1"/>
+  <text x="714" y="304" text-anchor="middle" fill="#e5e5e5" font-family="Segoe UI, system-ui, sans-serif" font-size="10">Tray 3 · 2 Grace + 4 B300</text>
+  <text x="714" y="330" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="14">⋮</text>
+  <rect x="630" y="340" width="168" height="20" rx="3" fill="#262626" stroke="#b5b5b5" stroke-width="1"/>
+  <text x="714" y="354" text-anchor="middle" fill="#e5e5e5" font-family="Segoe UI, system-ui, sans-serif" font-size="10">Tray 18 · 2 Grace + 4 B300</text>
+
+  <text x="714" y="384" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="600">72 B300 GPUs · 36 Grace CPUs</text>
+  <text x="714" y="401" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5">288 GB HBM3e per GPU</text>
+
+  <!-- Copper Backplane Connections (left) -->
+  <line x1="812" y1="248" x2="834" y2="248" stroke="#ececec" stroke-width="1.6"/>
+  <line x1="812" y1="274" x2="834" y2="274" stroke="#ececec" stroke-width="1.6"/>
+  <line x1="812" y1="300" x2="834" y2="300" stroke="#ececec" stroke-width="1.6"/>
+  <line x1="812" y1="326" x2="834" y2="326" stroke="#ececec" stroke-width="1.6"/>
+  <line x1="812" y1="350" x2="834" y2="350" stroke="#ececec" stroke-width="1.6"/>
+
+  <!-- Passive Copper Backplane -->
+  <rect x="834" y="188" width="42" height="228" rx="4" fill="#262626" stroke="#f5f5f5" stroke-width="1.4"/>
+  <text x="855" y="302" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="600" transform="rotate(-90 855 302)">Passive Copper NVLink 5 Backplane</text>
+
+  <!-- Copper Backplane Connections (right) -->
+  <line x1="876" y1="248" x2="898" y2="248" stroke="#ececec" stroke-width="1.6"/>
+  <line x1="876" y1="274" x2="898" y2="274" stroke="#ececec" stroke-width="1.6"/>
+  <line x1="876" y1="300" x2="898" y2="300" stroke="#ececec" stroke-width="1.6"/>
+  <line x1="876" y1="326" x2="898" y2="326" stroke="#ececec" stroke-width="1.6"/>
+  <line x1="876" y1="350" x2="898" y2="350" stroke="#ececec" stroke-width="1.6"/>
+
+  <!-- 9 NVLink Switch Trays Column -->
+  <rect x="898" y="188" width="130" height="228" rx="5" fill="#1b1b1b" stroke="#ececec" stroke-width="1.3"/>
+  <text x="963" y="210" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="600">9 Switch Trays</text>
+  <text x="963" y="226" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="10">18 NVSwitch ASICs</text>
+
+  <rect x="910" y="238" width="106" height="22" rx="3" fill="#262626" stroke="#f5f5f5" stroke-width="1.1"/>
+  <text x="963" y="253" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5">Switch Tray 1</text>
+  <rect x="910" y="266" width="106" height="22" rx="3" fill="#262626" stroke="#f5f5f5" stroke-width="1.1"/>
+  <text x="963" y="281" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5">Switch Tray 2</text>
+  <text x="963" y="309" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="14">⋮</text>
+  <rect x="910" y="320" width="106" height="22" rx="3" fill="#262626" stroke="#f5f5f5" stroke-width="1.1"/>
+  <text x="963" y="335" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="9.5">Switch Tray 9</text>
+
+  <text x="963" y="366" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="600">14.4 TB/s / tray</text>
+  <text x="963" y="383" text-anchor="middle" fill="#d4d4d4" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5">~130 TB/s total</text>
+  <text x="963" y="401" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="10">single-hop full mesh</text>
+
+  <!-- Unified Memory Pool Bar -->
+  <rect x="616" y="432" width="412" height="52" rx="5" fill="#1f1f1f" stroke="#ececec" stroke-width="1.25"/>
+  <text x="822" y="454" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">~20.7 TB HBM3e + ~17 TB LPDDR5X = ~37 TB pool</text>
+  <text x="822" y="473" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">576 TB/s HBM3e bw  ·  NVLink-C2C (900 GB/s) CPU–GPU coherence</text>
+
+  <!-- Arrow to Multi-Rack Scale-out -->
+  <line x1="822" y1="500" x2="822" y2="544" stroke="#ececec" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="834" y="527" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">Only cross network to add racks</text>
+
+  <!-- Inter-Rack Scale-Out Box -->
+  <rect x="616" y="546" width="412" height="76" rx="6" fill="#141414" stroke="#ececec" stroke-width="1.4"/>
+  <text x="822" y="578" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">72 × ConnectX-8 SuperNICs (800 Gb/s)</text>
+  <text x="822" y="600" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">Quantum-X800 InfiniBand / Spectrum-X Ethernet → other racks</text>
+
+  <!-- Right Summary Strip -->
+  <rect x="592" y="644" width="460" height="58" rx="6" fill="#141414" stroke="#525252" stroke-width="1.2"/>
+  <text x="822" y="669" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="600">Scale-up domain: 72 GPUs · 1.8 TB/s bidir/GPU</text>
+  <text x="822" y="688" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">Switch boundary: Across the entire rack</text>
+</svg>
