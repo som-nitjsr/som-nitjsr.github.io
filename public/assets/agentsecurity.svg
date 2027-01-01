@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1240" role="img" aria-labelledby="title desc">
+  <title id="title">Agent security trust boundary architecture</title>
+  <desc id="desc">Trusted instructions and tainted external inputs enter a zero-authority model boundary, pass through a deterministic tool broker, policy, and egress gate before sandboxed execution, and emit taint lineage, anomaly signals, and revocation hooks to the proof plane.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ececec"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a3a3a3"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="1240" fill="#141414"/>
+
+  <!-- Header -->
+  <text x="490" y="42" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="22" font-weight="600">Agent Security: Defending the Trust Boundary</text>
+  <text x="490" y="66" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Untrusted data may inform reasoning — only deterministic gates grant authority</text>
+
+  <!-- ZONE 1: Input Boundary -->
+  <rect x="48" y="94" width="844" height="162" rx="8" fill="#1b1b1b" stroke="#d0d0d0" stroke-width="1.25"/>
+  <text x="70" y="120" fill="#d4d4d4" font-family="Segoe UI, system-ui, sans-serif" font-size="13" letter-spacing="0.4">1. Input &amp; taint boundary</text>
+
+  <rect x="78" y="140" width="234" height="84" rx="4" fill="#141414" stroke="#ececec" stroke-width="1.5"/>
+  <text x="195" y="172" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Trusted instruction</text>
+  <text x="195" y="194" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="12">signed policy &amp; skill version</text>
+  <text x="195" y="211" text-anchor="middle" fill="#d4d4d4" font-family="Segoe UI, system-ui, sans-serif" font-size="11">TRUST: AUTHORITATIVE</text>
+
+  <rect x="353" y="140" width="234" height="84" rx="4" fill="#141414" stroke="#a3a3a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="470" y="172" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Untrusted content</text>
+  <text x="470" y="194" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="12">tickets, PDFs, email, web pages</text>
+  <text x="470" y="211" text-anchor="middle" fill="#d4d4d4" font-family="Segoe UI, system-ui, sans-serif" font-size="11">TRUST: TAINTED</text>
+
+  <rect x="628" y="140" width="234" height="84" rx="4" fill="#141414" stroke="#a3a3a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="745" y="172" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Tool output &amp; memory</text>
+  <text x="745" y="194" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="12">third-party MCP, RAG, peer agents</text>
+  <text x="745" y="211" text-anchor="middle" fill="#d4d4d4" font-family="Segoe UI, system-ui, sans-serif" font-size="11">TRUST: TAINTED UNTIL VERIFIED</text>
+
+  <!-- ZONE 2: Quarantined Reasoning Boundary -->
+  <rect x="48" y="302" width="844" height="176" rx="8" fill="#1b1b1b" stroke="#d0d0d0" stroke-width="1.25"/>
+  <text x="70" y="328" fill="#d4d4d4" font-family="Segoe UI, system-ui, sans-serif" font-size="13" letter-spacing="0.4">2. Reasoning boundary (code and data share one token stream)</text>
+
+  <rect x="210" y="358" width="520" height="84" rx="4" fill="#141414" stroke="#ececec" stroke-width="1.5"/>
+  <text x="470" y="388" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="600">LLM — zero ambient authority</text>
+  <text x="470" y="410" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="12">holds no raw secrets · cannot call networks directly</text>
+  <text x="470" y="428" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="12">emits structured action proposals only</text>
+
+  <!-- ZONE 3: Deterministic Security Gate -->
+  <rect x="48" y="510" width="844" height="308" rx="8" fill="#1b1b1b" stroke="#ececec" stroke-width="1.5"/>
+  <text x="70" y="536" fill="#d4d4d4" font-family="Segoe UI, system-ui, sans-serif" font-size="13" letter-spacing="0.4">3. Deterministic security gate</text>
+
+  <rect x="210" y="546" width="520" height="72" rx="4" fill="#141414" stroke="#ececec" stroke-width="1.5"/>
+  <text x="470" y="576" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600">Tool broker + policy + taint verifier</text>
+  <text x="470" y="598" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="12">pinned MCP schema · delegation scope · taint-to-sink check · budget cap</text>
+
+  <line x1="470" y1="618" x2="470" y2="652" stroke="#ececec" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <polygon points="470,652 592,718 470,784 348,718" fill="#141414" stroke="#ececec" stroke-width="1.5"/>
+  <text x="470" y="714" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">Authorized &amp;</text>
+  <text x="470" y="732" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">unhijacked?</text>
+
+  <!-- No branch -->
+  <line x1="592" y1="718" x2="656" y2="718" stroke="#ececec" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="624" y="708" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="12">no</text>
+
+  <rect x="656" y="676" width="212" height="84" rx="4" fill="#141414" stroke="#ececec" stroke-width="1.5"/>
+  <text x="762" y="706" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Block or escalate</text>
+  <text x="762" y="727" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">show structured diff to human</text>
+  <text x="762" y="744" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">never agent prose alone</text>
+
+  <!-- ZONE 4: Sandboxed Execution & Egress -->
+  <rect x="48" y="852" width="844" height="148" rx="8" fill="#1b1b1b" stroke="#d0d0d0" stroke-width="1.25"/>
+  <text x="70" y="878" fill="#d4d4d4" font-family="Segoe UI, system-ui, sans-serif" font-size="13" letter-spacing="0.4">4. Isolated execution &amp; egress</text>
+
+  <line x1="195" y1="890" x2="745" y2="890" stroke="#ececec" stroke-width="1.5"/>
+  <line x1="195" y1="890" x2="195" y2="910" stroke="#ececec" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="470" y1="890" x2="470" y2="910" stroke="#ececec" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="745" y1="890" x2="745" y2="910" stroke="#ececec" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="78" y="910" width="234" height="68" rx="4" fill="#141414" stroke="#ececec" stroke-width="1.5"/>
+  <text x="195" y="940" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">Action-scoped tool call</text>
+  <text x="195" y="961" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">single-use · short TTL credential</text>
+
+  <rect x="353" y="910" width="234" height="68" rx="4" fill="#141414" stroke="#ececec" stroke-width="1.5"/>
+  <text x="470" y="940" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">Ephemeral code sandbox</text>
+  <text x="470" y="961" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">no host mounts · no metadata net</text>
+
+  <rect x="628" y="910" width="234" height="68" rx="4" fill="#141414" stroke="#ececec" stroke-width="1.5"/>
+  <text x="745" y="940" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="600">Egress allowlist</text>
+  <text x="745" y="961" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">approved destinations · DLP check</text>
+
+  <!-- ZONE 5: Continuous Proof & Containment -->
+  <rect x="48" y="1034" width="844" height="162" rx="8" fill="#1b1b1b" stroke="#d0d0d0" stroke-width="1.25"/>
+  <text x="70" y="1060" fill="#d4d4d4" font-family="Segoe UI, system-ui, sans-serif" font-size="13" letter-spacing="0.4">5. Proof &amp; containment plane</text>
+
+  <rect x="78" y="1084" width="234" height="84" rx="4" fill="#141414" stroke="#ececec" stroke-width="1.5"/>
+  <text x="195" y="1116" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Trace + taint lineage</text>
+  <text x="195" y="1138" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">principal, source, rule, side effect</text>
+  <text x="195" y="1154" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">replayable incident evidence</text>
+
+  <rect x="353" y="1084" width="234" height="84" rx="4" fill="#141414" stroke="#ececec" stroke-width="1.5"/>
+  <text x="470" y="1116" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Ledger anomaly caps</text>
+  <text x="470" y="1138" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">denial-of-wallet detection</text>
+  <text x="470" y="1154" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">loop &amp; cost-spike breakers</text>
+
+  <rect x="628" y="1084" width="234" height="84" rx="4" fill="#141414" stroke="#ececec" stroke-width="1.5"/>
+  <text x="745" y="1116" text-anchor="middle" fill="#f5f5f5" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Revoke &amp; kill switch</text>
+  <text x="745" y="1138" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">drop credential, skill, or MCP</text>
+  <text x="745" y="1154" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">quarantine poisoned memory</text>
+
+  <!-- Cross-zone connectors drawn on top so arrowheads remain crisp -->
+  <!-- Zone 1 -> Zone 2 -->
+  <line x1="195" y1="224" x2="195" y2="274" stroke="#ececec" stroke-width="1.5"/>
+  <line x1="470" y1="224" x2="470" y2="274" stroke="#a3a3a3" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <line x1="745" y1="224" x2="745" y2="274" stroke="#a3a3a3" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <line x1="195" y1="274" x2="745" y2="274" stroke="#ececec" stroke-width="1.5"/>
+  <line x1="470" y1="274" x2="470" y2="357" stroke="#ececec" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="484" y="291" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">provenance &amp; taint labels carried out-of-band</text>
+
+  <!-- Zone 2 -> Zone 3 -->
+  <line x1="470" y1="442" x2="470" y2="545" stroke="#ececec" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="484" y="498" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11">treat every proposal as untrusted</text>
+
+  <!-- Zone 3 -> Zone 4 -->
+  <line x1="470" y1="784" x2="470" y2="890" stroke="#ececec" stroke-width="1.5"/>
+  <text x="484" y="838" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="12">yes (mint ephemeral token)</text>
+
+  <!-- Zone 4 -> Zone 5 -->
+  <line x1="195" y1="978" x2="195" y2="1014" stroke="#ececec" stroke-width="1.5"/>
+  <line x1="470" y1="978" x2="470" y2="1014" stroke="#ececec" stroke-width="1.5"/>
+  <line x1="745" y1="978" x2="745" y2="1014" stroke="#ececec" stroke-width="1.5"/>
+  <line x1="195" y1="1014" x2="745" y2="1014" stroke="#ececec" stroke-width="1.5"/>
+  <line x1="470" y1="1014" x2="470" y2="1083" stroke="#ececec" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="195" y1="1072" x2="745" y2="1072" stroke="#ececec" stroke-width="1.25"/>
+  <line x1="195" y1="1072" x2="195" y2="1083" stroke="#ececec" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <line x1="745" y1="1072" x2="745" y2="1083" stroke="#ececec" stroke-width="1.25" marker-end="url(#arrow)"/>
+
+  <!-- Dashed deny/audit gutter on far right down to Zone 5 -->
+  <path d="M 868 718 L 932 718 L 932 1126 L 863 1126" fill="none" stroke="#a3a3a3" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow-muted)"/>
+  <text x="944" y="924" text-anchor="middle" fill="#a3a3a3" font-family="Segoe UI, system-ui, sans-serif" font-size="11" transform="rotate(90 944 924)">deny &amp; taint event</text>
+</svg>
